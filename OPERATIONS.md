@@ -1,4 +1,4 @@
-# Optional operations in 0.9.3
+# Optional operations
 
 ## Scheduled synchronization
 
@@ -31,10 +31,13 @@ one scheduled task per database. There is no additional service or MCP tool.
 
 ## Attachment indexing
 
-Install optional parsers before enabling the feature:
+The standalone Windows Rust binary (`outlook-rag.exe`) includes built-in pure-Rust
+attachment parsers (TXT/CSV/MD, PDF, DOCX/XLSX/PPTX) with no extra installation
+required. For the Python implementation, install optional parsers before enabling
+the feature:
 
 ```powershell
-uv tool install --python 3.12 "outlook-rag[attachments] @ git+https://github.com/camucamulemon7/outlook-rag.git@v0.9.4"
+uv tool install --python 3.12 "outlook-rag[attachments] @ git+https://github.com/camucamulemon7/outlook-rag.git@v1.0.0"
 ```
 
 For a uvx MCP command, add `--with pypdf --with defusedxml --with psutil` before
