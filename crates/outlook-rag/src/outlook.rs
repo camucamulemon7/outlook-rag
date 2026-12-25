@@ -2,14 +2,19 @@
 //! trait abstraction for deterministic offline testing, regional Jet date formatting,
 //! and stable metadata identities.
 
+#[cfg(windows)]
 use std::collections::HashSet;
+#[cfg(windows)]
 use std::path::Path;
-use std::time::{Duration, Instant, SystemTime, UNIX_EPOCH};
+#[cfg(windows)]
+use std::time::Duration;
+use std::time::{Instant, SystemTime, UNIX_EPOCH};
 
 use chrono::{DateTime, FixedOffset, Local, NaiveDate, NaiveDateTime, TimeZone, Utc};
 use regex::Regex;
 use rusqlite::Connection;
 use serde_json::{Value, json};
+#[cfg(windows)]
 use uuid::Uuid;
 
 use crate::error::{AppError, Result};
@@ -210,6 +215,7 @@ impl TableCell {
         }
     }
 
+    #[cfg(windows)]
     fn to_iso_utc(&self) -> String {
         match self {
             Self::Date(d) => ole_date_to_iso(*d, true),
