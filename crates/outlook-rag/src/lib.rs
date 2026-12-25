@@ -1,0 +1,30 @@
+//! Local Outlook semantic and keyword search through MCP and an OpenAI-compatible embedding API.
+
+pub mod attachments;
+pub mod attributes;
+pub mod cli;
+pub mod coverage;
+pub mod database;
+pub mod diagnostics;
+pub mod embeddings;
+pub mod error;
+pub mod features;
+pub mod indexing;
+pub mod job_supervisor;
+pub mod jobs;
+pub mod mail_metadata;
+pub mod maintenance;
+pub mod mcp_server;
+pub mod outlook;
+pub mod paths;
+pub mod process_guard;
+pub mod pyjson;
+pub mod readiness;
+pub mod search;
+pub mod settings;
+pub mod storage;
+pub mod sync;
+pub mod sync_planning;
+pub mod text;
+pub mod threads;
+pub mod tool_runtime;
