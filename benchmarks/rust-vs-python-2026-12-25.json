@@ -1,0 +1,118 @@
+{
+  "binary": "C:\\Users\\yohei\\Documents\\github\\outlook-rag\\target\\release\\outlook-rag.exe",
+  "binary_size_mb": 204.44,
+  "corpus": {
+    "emails": 200,
+    "dimensions": 128,
+    "python_initial_index_ms": 957.14
+  },
+  "cli_status": {
+    "python": {
+      "p50_ms": 3666.93,
+      "p95_ms": 3908.18,
+      "min_ms": 3577.79,
+      "peak_rss_mb": 127.2
+    },
+    "rust": {
+      "p50_ms": 29.03,
+      "p95_ms": 34.34,
+      "min_ms": 27.87,
+      "peak_rss_mb": 1.9
+    }
+  },
+  "cli_search_lexical": {
+    "python": {
+      "p50_ms": 3479.78,
+      "p95_ms": 3763.11,
+      "min_ms": 3257.21,
+      "peak_rss_mb": 202.5
+    },
+    "rust": {
+      "p50_ms": 83.91,
+      "p95_ms": 89.06,
+      "min_ms": 76.12,
+      "peak_rss_mb": 44.1
+    }
+  },
+  "cli_search_metadata": {
+    "python": {
+      "p50_ms": 3133.95,
+      "p95_ms": 3386.52,
+      "min_ms": 2774.42,
+      "peak_rss_mb": 121.2
+    },
+    "rust": {
+      "p50_ms": 25.56,
+      "p95_ms": 27.49,
+      "min_ms": 24.44,
+      "peak_rss_mb": 2.1
+    }
+  },
+  "cli_rebuild_vectors": {
+    "python": {
+      "p50_ms": 2837.97,
+      "p95_ms": 3131.33,
+      "min_ms": 2825.37,
+      "peak_rss_mb": 145.0
+    },
+    "rust": {
+      "p50_ms": 138.32,
+      "p95_ms": 150.98,
+      "min_ms": 127.07,
+      "peak_rss_mb": 27.9
+    }
+  },
+  "cli_rebuild_threads": {
+    "python": {
+      "p50_ms": 3656.7,
+      "p95_ms": 3686.08,
+      "min_ms": 3209.66,
+      "peak_rss_mb": 200.5
+    },
+    "rust": {
+      "p50_ms": 201.9,
+      "p95_ms": 201.93,
+      "min_ms": 192.37,
+      "peak_rss_mb": 90.1
+    }
+  },
+  "mcp_stdio": {
+    "python": {
+      "handshake_ms": 1119.8,
+      "first_search_ms": 2547.25,
+      "warm_lexical_p50_ms": 17.1,
+      "warm_lexical_p95_ms": 21.71,
+      "warm_hybrid_cached_p50_ms": 49.94,
+      "warm_hybrid_cached_p95_ms": 68.34,
+      "warm_metadata_p50_ms": 7.41,
+      "warm_metadata_p95_ms": 8.79,
+      "warm_tree_rss_mb": 288.8
+    },
+    "rust": {
+      "handshake_ms": 37.78,
+      "first_search_ms": 71.68,
+      "warm_lexical_p50_ms": 9.26,
+      "warm_lexical_p95_ms": 11.16,
+      "warm_hybrid_cached_p50_ms": 16.6,
+      "warm_hybrid_cached_p95_ms": 19.57,
+      "warm_metadata_p50_ms": 4.88,
+      "warm_metadata_p95_ms": 5.76,
+      "warm_tree_rss_mb": 117.5
+    }
+  },
+  "live_outlook_sync_20": {
+    "available": true,
+    "python": {
+      "elapsed_ms": 4886.76,
+      "indexed_total": 20,
+      "scanned_total": 20,
+      "peak_rss_mb": 246.8
+    },
+    "rust": {
+      "elapsed_ms": 909.36,
+      "indexed_total": 20,
+      "scanned_total": 20,
+      "peak_rss_mb": 124.7
+    }
+  }
+}

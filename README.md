@@ -48,6 +48,10 @@ Add the following to your OpenCode configuration. Replace the model and API key 
 
 uvx installs the server and its dependencies on first connection. No clone or separate application configuration file is required. Reload OpenCode to connect; use an absolute path to uvx if it is not on your PATH.
 
+### Standalone Windows binary (Rust, no Python/uv required)
+
+A native Rust rewrite (`crates/outlook-rag`) is available on this branch with full backward compatibility for existing SQLite/LanceDB databases, `embedding_cache`, DPAPI keys, configuration files, environment variables, CLI commands, and MCP tools — with ~30× faster MCP startup, ~3× faster hybrid search, ~5× faster Outlook sync, and ~60% lower memory usage. See [RUST_MIGRATION.md](RUST_MIGRATION.md) for standalone installation, safe migration/rollback steps, and verification status, and [benchmarks/rust-vs-python-2026-12-25.md](benchmarks/rust-vs-python-2026-12-25.md) for benchmark details.
+
 The default embedding endpoint is `http://localhost:8080/api/v1/embeddings`. Add `OUTLOOK_RAG_EMBEDDING_URL` to `environment` for another endpoint.
 
 For offline startup, replace `@v0.9.4` with the full commit SHA shown on GitHub, run that command online once, then add `--offline` after `uvx`. Keep the Python version and uv caches available. The embedding API is required for indexing and uncached semantic queries; MCP startup, cold-index checks and cached metadata reads work without it. A version becomes available after the main-branch CI succeeds and the release workflow publishes its tag; use the PR commit SHA when testing unreleased changes.
