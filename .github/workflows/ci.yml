@@ -100,7 +100,7 @@ jobs:
   rust-test:
     name: Rust Tests (${{ matrix.os }})
     runs-on: ${{ matrix.os }}
-    timeout-minutes: 60
+    timeout-minutes: 90
     strategy:
       fail-fast: false
       matrix:
@@ -109,6 +109,7 @@ jobs:
       CARGO_INCREMENTAL: '0'
       CARGO_PROFILE_DEV_DEBUG: '0'
       CARGO_PROFILE_TEST_DEBUG: '0'
+      CARGO_PROFILE_RELEASE_OPT_LEVEL: '1'
       CARGO_PROFILE_RELEASE_LTO: 'off'
       CARGO_PROFILE_RELEASE_CODEGEN_UNITS: '16'
     steps:
@@ -139,8 +140,6 @@ jobs:
       - name: Run Clippy
         run: cargo clippy --workspace --all-targets -- -D warnings
       - name: Build release binary
-        env:
-          CARGO_BUILD_JOBS: ${{ matrix.os == 'windows-2025' && '2' || '4' }}
         run: cargo build --release --locked
       - name: Run Python <-> Rust compatibility and MCP stdio tests
         env:
