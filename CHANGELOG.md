@@ -1,3 +1,12 @@
+# 1.0.0
+
+- Full Rust rewrite (`crates/outlook-rag`) shipped as a standalone Windows x86_64 binary (`outlook-rag-windows-x86_64.zip` with `outlook-rag.exe` + `resources/system.dic`) requiring no Python or `uv` runtime, while keeping the Python implementation intact.
+- 100% backward compatibility with existing SQLite (`metadata.sqlite`), LanceDB (`vectors/`), `embedding_cache`, `query_cache`, `thread_documents`, `mail_metadata`, Windows DPAPI key files, configuration files, `OUTLOOK_RAG_*` environment variables, CLI commands, and MCP tools (`standard` 6 tools / `full` 15 tools) — no re-fetching or re-embedding required.
+- Built on `rmcp`, `tokio`, `windows-rs`, `rusqlite`, `lancedb`, `sudachi.rs` (Mode A / SudachiDict-core V1), and pure-Rust isolated attachment extractors (TXT/UTF-16/CP932/PDF/DOCX/XLSX/PPTX).
+- Measured Windows 11 improvements vs. Python 0.9.4: ~30× faster MCP stdio cold handshake (`1,120 ms` → `38 ms`), ~35× faster first cold search (`2,547 ms` → `72 ms`), ~3× faster warm hybrid search (`50 ms` → `17 ms`), ~5.4× faster live Outlook Classic sync (`4,887 ms` → `909 ms`), and ~59% lower MCP process-tree memory (`289 MB` → `118 MB`). See `benchmarks/rust-vs-python-2026-12-25.md` and `RUST_MIGRATION.md`.
+- Automated GitHub Actions CI (`ubuntu-24.04` / `windows-2025`) and GitHub Release packaging of `outlook-rag-windows-x86_64.zip` + `.sha256`.
+- Updated Python lockfile (`certifi`, `filelock`, `pypdf`) to resolve upstream `pip-audit` advisories.
+
 # 0.9.4
 
 - Preview initial sync periods (30/90/365 days/all time), metadata counts and estimated duration before asking the user to choose. MCP bulk start requires an approved explicit period; an explicit all/everything request remains supported without a second question.

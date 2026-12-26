@@ -3,7 +3,7 @@ resolver = "3"
 members = ["crates/outlook-rag"]
 
 [workspace.package]
-version = "0.9.4"
+version = "1.0.0"
 edition = "2024"
 license = "MIT"
 repository = "https://github.com/camucamulemon7/outlook-rag"

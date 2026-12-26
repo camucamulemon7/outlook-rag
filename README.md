@@ -16,14 +16,41 @@ Semantic and keyword search for Outlook email through MCP. Index your mail local
 ## Requirements
 
 - Windows and Outlook Classic with a configured mail profile.
-- [uv](https://docs.astral.sh/uv/getting-started/installation/) on your PATH.
 - An embedding API and its model name and API key.
-
-Python 3.11-3.14 is supported. The example uses Python 3.12; uv can download it on the first run.
+- No Python or `uv` installation is required for the standalone Windows binary. (For the alternative Python `uvx` installation, [uv](https://docs.astral.sh/uv/getting-started/installation/) and Python 3.11-3.14 are supported.)
 
 ## Installation
 
-Add the following to your OpenCode configuration. Replace the model and API key with your own values.
+### Option 1: Standalone Windows binary (Recommended, no Python/uv required)
+
+1. Download `outlook-rag-windows-x86_64.zip` from the [v1.0.0 GitHub Release](https://github.com/camucamulemon7/outlook-rag/releases/tag/v1.0.0) and verify its `.sha256` checksum if desired.
+2. Extract the archive to a local folder (for example `C:\Tools\outlook-rag\`), keeping `outlook-rag.exe` and `resources\system.dic` together.
+3. Add the following to your OpenCode configuration, replacing the path, model, and API key with your own values:
+
+```json
+{
+  "mcp": {
+    "servers": {
+      "outlook_rag": {
+        "type": "local",
+        "command": ["C:\\Tools\\outlook-rag\\outlook-rag.exe"],
+        "environment": {
+          "OUTLOOK_RAG_MODEL": "Qwen/Qwen3-Embedding-8B",
+          "OUTLOOK_RAG_API_KEY": "YOUR_API_KEY"
+        }
+      }
+    }
+  }
+}
+```
+
+Reload OpenCode to connect. Existing SQLite/LanceDB databases, `embedding_cache`, `query_cache`, DPAPI key files, configuration files, environment variables, CLI commands, and MCP tools remain 100% compatible with zero re-fetching or re-embedding (~30× faster MCP startup, ~3× faster hybrid search, ~5× faster Outlook sync, and ~60% lower memory usage). See [RUST_MIGRATION.md](RUST_MIGRATION.md) for safe migration/rollback steps (`backup-index`, `doctor`, `restore-index`) and [benchmarks/rust-vs-python-2026-12-25.md](benchmarks/rust-vs-python-2026-12-25.md) for measurements.
+
+The default embedding endpoint is `http://localhost:8080/api/v1/embeddings`. Add `OUTLOOK_RAG_EMBEDDING_URL` to `environment` for another endpoint.
+
+### Option 2: Python package via `uvx` (Legacy / Alternative)
+
+If you prefer the Python implementation via `uv`, add the following to your OpenCode configuration instead:
 
 ```json
 {
@@ -33,7 +60,7 @@ Add the following to your OpenCode configuration. Replace the model and API key 
         "type": "local",
         "command": [
           "uvx", "--python", "3.12", "--from",
-          "git+https://github.com/camucamulemon7/outlook-rag.git@v0.9.4",
+          "git+https://github.com/camucamulemon7/outlook-rag.git@v1.0.0",
           "outlook-rag"
         ],
         "environment": {
@@ -46,42 +73,23 @@ Add the following to your OpenCode configuration. Replace the model and API key 
 }
 ```
 
-uvx installs the server and its dependencies on first connection. No clone or separate application configuration file is required. Reload OpenCode to connect; use an absolute path to uvx if it is not on your PATH.
+uvx installs the Python server and its dependencies on first connection. No clone or separate application configuration file is required. Reload OpenCode to connect; use an absolute path to uvx if it is not on your PATH.
 
-### Standalone Windows binary (Rust, no Python/uv required)
+For offline `uvx` startup, replace `@v1.0.0` with the full commit SHA shown on GitHub, run that command online once, then add `--offline` after `uvx`. Keep the Python version and uv caches available. The embedding API is required for indexing and uncached semantic queries; MCP startup, cold-index checks and cached metadata reads work without it. A version becomes available after the main-branch CI succeeds and the release workflow publishes its tag; use the PR commit SHA when testing unreleased changes.
 
-A native Rust rewrite (`crates/outlook-rag`) is available on this branch with full backward compatibility for existing SQLite/LanceDB databases, `embedding_cache`, DPAPI keys, configuration files, environment variables, CLI commands, and MCP tools — with ~30× faster MCP startup, ~3× faster hybrid search, ~5× faster Outlook sync, and ~60% lower memory usage. See [RUST_MIGRATION.md](RUST_MIGRATION.md) for standalone installation, safe migration/rollback steps, and verification status, and [benchmarks/rust-vs-python-2026-12-25.md](benchmarks/rust-vs-python-2026-12-25.md) for benchmark details.
+### Upgrading from earlier versions
 
-The default embedding endpoint is `http://localhost:8080/api/v1/embeddings`. Add `OUTLOOK_RAG_EMBEDDING_URL` to `environment` for another endpoint.
+Version 1.0.0 introduces the standalone Windows Rust binary (`outlook-rag.exe`) with full backward compatibility for existing databases, cached embeddings, DPAPI keys, configuration files, CLI commands, and MCP tools. Before switching an existing index, take a paired backup (`outlook-rag backup-index <backup-dir>`), switch your OpenCode `command` to `outlook-rag.exe`, and restart OpenCode. Existing databases and cached embeddings are reused without re-embedding.
 
-For offline startup, replace `@v0.9.4` with the full commit SHA shown on GitHub, run that command online once, then add `--offline` after `uvx`. Keep the Python version and uv caches available. The embedding API is required for indexing and uncached semantic queries; MCP startup, cold-index checks and cached metadata reads work without it. A version becomes available after the main-branch CI succeeds and the release workflow publishes its tag; use the PR commit SHA when testing unreleased changes.
-
-### Upgrade after Outlook sync errors
-
-Version 0.9.1 fixes `Unexpected Outlook metadata table shape` during sync on
-Outlook providers returning row-major Python arrays, including four-mail batches.
-Version 0.9.2 also retries transient `AttributeError` and COM errors when reading
-folder IDs during discovery, coverage and sync. Each required property is tried
-up to six times, with 0.2 seconds between attempts. Persistent failures are still
-reported; committed mail and checkpoints are retained for a new sync job.
-Version 0.9.3 keeps MCP connected before the first database exists, reports
-initialization in progress, and isolates native/COM operations in cancellable
-helpers. See [MCP recovery and verification](MCP_RESILIENCE.md) for deadlines,
-first-call overhead and recovery behavior.
-Version 0.9.4 also reaps helpers after forced MCP termination and supervises
-blocked detached sync workers, with bounded cancellation and retained checkpoints.
-For a `uv tool install` installation, upgrade to the published tag with:
+For a Python `uv tool install` installation, upgrade to the published tag with:
 
 ```powershell
-uv tool install --reinstall --python 3.12 "outlook-rag @ git+https://github.com/camucamulemon7/outlook-rag.git@v0.9.4"
+uv tool install --reinstall --python 3.12 "outlook-rag @ git+https://github.com/camucamulemon7/outlook-rag.git@v1.0.0"
 ```
 
-For the OpenCode `uvx` configuration above, update the Git pin to `@v0.9.4`.
-Restart OpenCode after upgrading so its MCP server loads the fixed code, then
-retry `sync_index(action="plan")` or `outlook-rag sync`. Existing databases and
-cached embeddings are reused. Before the tag is published, use the fix PR's full
-commit SHA instead of `v0.9.3`. Preserve `[attachments]` in the package name if
-you installed that optional extra.
+For the OpenCode `uvx` configuration above, update the Git pin to `@v1.0.0` and restart OpenCode. Preserve `[attachments]` in the package name if you installed that optional extra for Python (attachment parsers are built into the standalone Rust binary).
+
+Earlier Python-era fixes remain preserved in both implementations (0.9.1 row-major `GetArray` handling, 0.9.2 COM property retries, 0.9.3 cold-start MCP resilience and isolated helper pool in [MCP_RESILIENCE.md](MCP_RESILIENCE.md), and 0.9.4 Job Object helper reaping and detached sync watchdog).
 
 ## Usage
 
